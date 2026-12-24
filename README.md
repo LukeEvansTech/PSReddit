@@ -62,6 +62,16 @@ $posts.title
 
 See the [documentation](./docs/index.md) for full usage, installation, and development information.
 
+## Running the tests
+
+The unit tests need [Pester](https://pester.dev) 5 and PowerShell 7, and never contact Reddit:
+
+```powershell
+Invoke-Pester ./src/Tests/Unit
+```
+
+`src/Tests/Integration` calls the live API and skips itself unless `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` are set.
+
 ## Development
 
 - Run lint and tests: `Invoke-Build -File ./src/PSReddit.build.ps1 TestLocal` (see the development guide in `docs/docs/development.md`)
