@@ -13,6 +13,8 @@ BeforeAll {
             Kind  = 'subreddit'
             Name  = 'powershell'
         } + $Option
+        # GitHub's shell sets Stop globally, which would throw before 2>&1 sees the error.
+        if (-not $arguments.ErrorAction) { $arguments.ErrorAction = 'Continue' }
         InModuleScope PSReddit -Parameters @{ Arguments = $arguments } { Invoke-RedditListing @Arguments }
     }
 }
