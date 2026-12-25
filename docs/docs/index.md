@@ -24,9 +24,11 @@ PowerShell 7 or later. A Reddit account and API credentials (client ID, client s
 
 ### Installation
 
-```powershell
-Install-Module -Name PSReddit
+The module is not in a gallery yet. Clone the [repository](https://github.com/LukeEvansTech/PSReddit) and import the module from the source folder, at the root of the clone:
 
+```powershell
+# Import the module locally from the source directory
+Import-Module ./src/PSReddit/PSReddit.psd1 -Force
 ```
 
 ### Quick start
@@ -48,7 +50,8 @@ Get-RedditUserPost -Username 'LukeEvansTech' -Sort Top -LastWeek -Count 5
 - [Get-RedditOAuthToken](Get-RedditOAuthToken.md) – Retrieves an OAuth2 bearer token from Reddit.
 - [Get-RedditSubredditPost](Get-RedditSubredditPost.md) – Retrieves posts from one or more subreddits.
 - [Get-RedditUserPost](Get-RedditUserPost.md) – Retrieves posts submitted by specific Reddit users.
-+For full details including parameter tables and usage examples, refer to each cmdlet’s documentation page.
+
+For full details including parameter tables and usage examples, refer to each cmdlet’s documentation page.
 
 ## Author
 

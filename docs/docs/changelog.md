@@ -23,11 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integration tests now report as skipped, not passed, when Reddit credentials are missing.
 - Live integration tests no longer depend on a small subreddit having posts in the last day, and the user Top test runs again (it was skipped on a false "known issue": the account it used returns an empty all-time Top listing).
 
-## [0.0.1]
+## 0.0.1
 
 ### Added
 
 - Initial release.
 
 [Unreleased]: https://github.com/LukeEvansTech/PSReddit/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/LukeEvansTech/PSReddit/releases/tag/v0.0.1
