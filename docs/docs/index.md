@@ -24,7 +24,7 @@ PowerShell 7 or later. A Reddit account and API credentials (client ID, client s
 
 ### Installation
 
-The module is not in a gallery yet. Clone the [repository](https://github.com/LukeEvansTech/PSReddit) and import the module from the source folder, at the root of the clone:
+Clone the [repository](https://github.com/LukeEvansTech/PSReddit) and import the module from the source folder, at the root of the clone:
 
 ```powershell
 # Import the module locally from the source directory
