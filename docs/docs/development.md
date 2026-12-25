@@ -7,16 +7,16 @@ This guide provides instructions for building, testing, and developing the PSRed
 Before you begin, ensure you have the following installed:
 
 - **PowerShell 7+**: The module and build scripts require PowerShell 7 or later.
-- **Invoke-Build Module**: Used for automating build tasks. Install it using:
+- **Build Modules**: The build uses the modules `InvokeBuild` 5.12.1 (provides the `Invoke-Build` command), `Pester` 5.7.1 (the build accepts 5.2.2 to 5.99.99), `PSScriptAnalyzer` 1.23.0 and `platyPS` 0.12.0. Install them with the script that CI uses, from the repository root:
 
   ```powershell
-  Install-Module Invoke-Build -Force
+  ./actions_bootstrap.ps1
   ```
 
-- **Pester Module**: Used for running tests. The build script requires a version between 5.2.2 and 5.99.99. Install the version CI uses (see `actions_bootstrap.ps1`):
+  The script pins each version and installs from the PowerShell Gallery. It also marks `PSGallery` as a trusted repository for your user. To undo that afterwards, run:
 
   ```powershell
-  Install-Module Pester -RequiredVersion 5.7.1 -Force
+  Set-PSRepository -Name PSGallery -InstallationPolicy Untrusted
   ```
 
 - **(Optional) Reddit API Credentials**: For running integration tests, you need a Reddit application Client ID and Secret. Set these as environment variables:
