@@ -3,9 +3,6 @@
 # https://docs.microsoft.com/powershell/module/packagemanagement/get-packageprovider
 Get-PackageProvider -Name Nuget -ForceBootstrap | Out-Null
 
-# https://docs.microsoft.com/powershell/module/powershellget/set-psrepository
-Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-
 # List of PowerShell Modules required for the build
 $modulesToInstall = New-Object System.Collections.Generic.List[object]
 # https://github.com/pester/Pester
@@ -38,12 +35,11 @@ foreach ($module in $modulesToInstall) {
         Name               = $module.ModuleName
         RequiredVersion    = $module.ModuleVersion
         Repository         = 'PSGallery'
-        SkipPublisherCheck = $true
         Force              = $true
         ErrorAction        = 'Stop'
     }
     try {
-        if ($module.ModuleName -eq 'Pester' -and ($IsWindows -or $PSVersionTable.PSVersion -le [version]'5.1')) {
+        if ($module.ModuleName -eq 'Pester' -and $IsWindows -and $env:GITHUB_ACTIONS -eq 'true') {
             # special case for Pester certificate mismatch with older Pester versions - https://github.com/pester/Pester/issues/2389
             # this only affects windows builds
             Install-Module @installSplat -SkipPublisherCheck
@@ -51,7 +47,7 @@ foreach ($module in $modulesToInstall) {
         else {
             Install-Module @installSplat
         }
-        Import-Module -Name $module.ModuleName -ErrorAction Stop
+        Import-Module -Name $module.ModuleName -RequiredVersion $module.ModuleVersion -ErrorAction Stop
         '  - Successfully installed {0}' -f $module.ModuleName
     }
     catch {

@@ -13,11 +13,7 @@ Before you begin, ensure you have the following installed:
   ./actions_bootstrap.ps1
   ```
 
-  The script pins each version and installs from the PowerShell Gallery. It also marks `PSGallery` as a trusted repository for your user. To undo that afterwards, run:
-
-  ```powershell
-  Set-PSRepository -Name PSGallery -InstallationPolicy Untrusted
-  ```
+  The script installs the listed versions from the PowerShell Gallery and leaves your repository trust settings unchanged. Windows contributors use the normal publisher checks. The Pester exception is limited to Windows builds on GitHub Actions.
 
 - **(Optional) Reddit API Credentials**: For running integration tests, you need a Reddit application Client ID and Secret. Set these as environment variables:
 
