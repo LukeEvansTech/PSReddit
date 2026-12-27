@@ -45,14 +45,13 @@ function Invoke-RedditListing {
         Write-Error 'Invalid bearer token.'
         return
     }
-    $headers = @{
-        Authorization = "bearer $Token"
-        'User-Agent'  = Get-RedditUserAgent
-    }
-
-    if ($DebugApi) { Write-Verbose "[DEBUG] Requesting: $uri" }
 
     try {
+        $headers = @{
+            Authorization = "bearer $Token"
+            'User-Agent'  = Get-RedditUserAgent
+        }
+        if ($DebugApi) { Write-Verbose "[DEBUG] Requesting: $uri" }
         $response = Invoke-RestMethod -Uri $uri -Headers $headers -SkipHeaderValidation -ErrorAction Stop
     } catch {
         if ($DebugApi) {

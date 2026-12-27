@@ -2,8 +2,6 @@ BeforeAll {
     $manifest = [System.IO.Path]::Combine($PSScriptRoot, '..', '..', '..', 'PSReddit', 'PSReddit.psd1')
     Get-Module -Name 'PSReddit' -ErrorAction SilentlyContinue | Remove-Module -Force
     Import-Module $manifest -Force
-    $savedContact = $env:REDDIT_APP_USERNAME
-    $env:REDDIT_APP_USERNAME = 'test_contact-42'
 
     # Calls the private function with fixed arguments plus any extra ones.
     function Get-Listing {
@@ -21,11 +19,15 @@ BeforeAll {
     }
 }
 
-AfterAll {
-    $env:REDDIT_APP_USERNAME = $savedContact
-}
-
 Describe 'Invoke-RedditListing' -Tag Unit {
+    BeforeEach {
+        $savedContact = $env:REDDIT_APP_USERNAME
+        $env:REDDIT_APP_USERNAME = 'test_contact-42'
+    }
+    AfterEach {
+        $env:REDDIT_APP_USERNAME = $savedContact
+    }
+
     It 'escapes query values, so they cannot add parameters, and keeps their order' {
         Mock Invoke-RestMethod -ModuleName PSReddit { @{ data = @{ children = @(@{ data = @{ id = 'p1' } }) } } }
 
@@ -37,6 +39,15 @@ Describe 'Invoke-RedditListing' -Tag Unit {
             $SkipHeaderValidation -and
             $Headers['User-Agent'] -cmatch '^powershell:com\.github\.lukeevanstech\.psreddit:v\d+\.\d+\.\d+ \(by /u/test_contact-42\)$'
         }
+    }
+
+    It 'reports a missing contact without sending a listing request' {
+        Mock Invoke-RestMethod -ModuleName PSReddit { throw 'should not be called' }
+        $env:REDDIT_APP_USERNAME = ''
+        $problem = Get-Listing 2>&1
+
+        "$problem" | Should -Match 'Failed to retrieve posts.*REDDIT_APP_USERNAME'
+        Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 0 -Exactly
     }
 
     It 'rejects a token with a line break before sending any headers' {

@@ -6,7 +6,7 @@ A cross-platform PowerShell 7+ module for authenticating with Reddit and retriev
 
 ## Description
 
-This module provides cmdlets to authenticate with the Reddit API using OAuth 2.0 client credentials flow and fetch posts based on subreddit, sort order, and timeframe. It requires PowerShell 7+ and relies on environment variables for storing Reddit API client ID and secret.
+This module provides cmdlets to authenticate with the Reddit API using OAuth 2.0 client credentials flow and fetch posts based on subreddit, sort order, and timeframe. It requires PowerShell 7+ and reads the client ID, secret and public Reddit contact username from environment variables.
 
 ## Why
 

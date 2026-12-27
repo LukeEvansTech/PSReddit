@@ -2,8 +2,6 @@ BeforeAll {
     $manifest = [System.IO.Path]::Combine($PSScriptRoot, '..', '..', '..', 'PSReddit', 'PSReddit.psd1')
     Get-Module -Name 'PSReddit' -ErrorAction SilentlyContinue | Remove-Module -Force
     Import-Module $manifest -Force
-    $savedContact = $env:REDDIT_APP_USERNAME
-    $env:REDDIT_APP_USERNAME = 'test_contact-42'
 
     # A Reddit listing response holding one post per title.
     function ConvertTo-RedditListing {
@@ -16,14 +14,15 @@ BeforeAll {
     }
 }
 
-AfterAll {
-    $env:REDDIT_APP_USERNAME = $savedContact
-}
-
 Describe 'Get-RedditSubredditPost' -Tag Unit {
     BeforeEach {
+        $savedContact = $env:REDDIT_APP_USERNAME
+        $env:REDDIT_APP_USERNAME = 'test_contact-42'
         Mock Get-RedditOAuthToken -ModuleName PSReddit { 'tok-abc' }
         Mock Invoke-RestMethod -ModuleName PSReddit { ConvertTo-RedditListing -Title 'one', 'two' }
+    }
+    AfterEach {
+        $env:REDDIT_APP_USERNAME = $savedContact
     }
 
     Context 'Request URI' {

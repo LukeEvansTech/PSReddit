@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Set `REDDIT_APP_USERNAME` to the public Reddit username of the app contact before calling the API. Both OAuth and listing requests now send the same versioned User-Agent.
+- **Breaking change.** Set `REDDIT_APP_USERNAME` to the public Reddit username of the app contact before calling the API. Both OAuth and listing requests now send the same versioned User-Agent.
 - The two post commands share one private request helper, so the module is about half the size; the User-Agent now carries the module version.
 - `-DebugApi` reports the HTTP status and Reddit's error body for a failed request.
 

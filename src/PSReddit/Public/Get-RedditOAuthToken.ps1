@@ -2,7 +2,7 @@
 .SYNOPSIS
     Retrieves an OAuth2 bearer token from Reddit.
 .DESCRIPTION
-    Authenticates with Reddit using client credentials from environment variables (REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET).
+    Authenticates with REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET and identifies the app contact using REDDIT_APP_USERNAME.
 .EXAMPLE
     $token = Get-RedditOAuthToken
 .NOTES

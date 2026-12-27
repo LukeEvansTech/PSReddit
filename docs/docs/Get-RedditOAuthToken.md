@@ -19,7 +19,7 @@ Get-RedditOAuthToken [<CommonParameters>]
 
 ## DESCRIPTION
 
-Authenticates with Reddit using client credentials from environment variables (REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET).
+Authenticates with REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET and identifies the app contact using REDDIT_APP_USERNAME.
 
 ## EXAMPLES
 
