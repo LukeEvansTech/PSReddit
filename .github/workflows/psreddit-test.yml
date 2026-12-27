@@ -41,6 +41,12 @@ jobs:
       - name: Bootstrap
         shell: pwsh
         run: ./actions_bootstrap.ps1
+      - name: Show Reddit's answer to one listing call
+        shell: pwsh
+        run: |
+          Import-Module ./src/PSReddit/PSReddit.psd1 -Force
+          Get-RedditSubredditPost -Subreddit powershell -Sort New -Count 1 -DebugApi -Verbose -ErrorAction Continue 4>&1 |
+            ForEach-Object { $t = "$_"; if ($t -match '^\[DEBUG\]') { $t.Substring(0, [Math]::Min(700, $t.Length)) } }
       - name: Test and Build
         shell: pwsh
         run: Invoke-Build -File ./src/PSReddit.build.ps1
