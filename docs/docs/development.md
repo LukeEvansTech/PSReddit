@@ -19,11 +19,12 @@ Before you begin, ensure you have the following installed:
   Set-PSRepository -Name PSGallery -InstallationPolicy Untrusted
   ```
 
-- **(Optional) Reddit API Credentials**: For running integration tests, you need a Reddit application Client ID and Secret. Set these as environment variables:
+- **(Optional) Reddit API Credentials**: For running integration tests, you need an approved Reddit app, its client ID and secret, and the public Reddit username of the app contact (without `/u/`). Set these as environment variables:
 
   ```powershell
   $env:REDDIT_CLIENT_ID = 'your-client-id'
   $env:REDDIT_CLIENT_SECRET = 'your-client-secret'
+  $env:REDDIT_APP_USERNAME = 'your-reddit-username'
   ```
 
 ## Build Process
@@ -78,7 +79,7 @@ Test results (NUnit XML) and code coverage reports (JaCoCo XML) are saved in `sr
 
 ### Run Integration Tests
 
-Runs Pester integration tests located in `src/Tests/Integration/`. These tests interact with the live Reddit API and require the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` environment variables to be set. Without them, Pester reports every integration test as skipped.
+Runs Pester integration tests located in `src/Tests/Integration/`. These tests interact with the live Reddit API and require the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` environment variables to be set. Without those credentials, Pester reports every integration test as skipped. With credentials set, the module also requires `REDDIT_APP_USERNAME` before sending requests.
 
 ```powershell
 Invoke-Build IntegrationTest

@@ -39,16 +39,21 @@ function Invoke-RedditListing {
     ) -join '&'
     $uri = "https://oauth.reddit.com/$($Path)?$queryString"
 
-    $version = $MyInvocation.MyCommand.Module.Version
+    # The User-Agent needs literal header handling. Validate the bearer
+    # token before passing it to Invoke-RestMethod.
+    if ($Token -match '[\r\n]') {
+        Write-Error 'Invalid bearer token.'
+        return
+    }
     $headers = @{
         Authorization = "bearer $Token"
-        'User-Agent'  = "PSReddit/$version (by u/LukeEvansTech on GitHub)"
+        'User-Agent'  = Get-RedditUserAgent
     }
 
     if ($DebugApi) { Write-Verbose "[DEBUG] Requesting: $uri" }
 
     try {
-        $response = Invoke-RestMethod -Uri $uri -Headers $headers -ErrorAction Stop
+        $response = Invoke-RestMethod -Uri $uri -Headers $headers -SkipHeaderValidation -ErrorAction Stop
     } catch {
         if ($DebugApi) {
             $httpResponse = $_.Exception.Response

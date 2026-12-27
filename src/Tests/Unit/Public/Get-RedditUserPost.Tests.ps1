@@ -2,6 +2,8 @@ BeforeAll {
     $manifest = [System.IO.Path]::Combine($PSScriptRoot, '..', '..', '..', 'PSReddit', 'PSReddit.psd1')
     Get-Module -Name 'PSReddit' -ErrorAction SilentlyContinue | Remove-Module -Force
     Import-Module $manifest -Force
+    $savedContact = $env:REDDIT_APP_USERNAME
+    $env:REDDIT_APP_USERNAME = 'test_contact-42'
 
     # A Reddit listing response holding one post per title.
     function ConvertTo-RedditListing {
@@ -12,6 +14,10 @@ BeforeAll {
             }
         }
     }
+}
+
+AfterAll {
+    $env:REDDIT_APP_USERNAME = $savedContact
 }
 
 Describe 'Get-RedditUserPost' -Tag Unit {

@@ -2,6 +2,8 @@ BeforeAll {
     $manifest = [System.IO.Path]::Combine($PSScriptRoot, '..', '..', '..', 'PSReddit', 'PSReddit.psd1')
     Get-Module -Name 'PSReddit' -ErrorAction SilentlyContinue | Remove-Module -Force
     Import-Module $manifest -Force
+    $savedContact = $env:REDDIT_APP_USERNAME
+    $env:REDDIT_APP_USERNAME = 'test_contact-42'
 
     # A Reddit listing response holding one post per title.
     function ConvertTo-RedditListing {
@@ -12,6 +14,10 @@ BeforeAll {
             }
         }
     }
+}
+
+AfterAll {
+    $env:REDDIT_APP_USERNAME = $savedContact
 }
 
 Describe 'Get-RedditSubredditPost' -Tag Unit {
@@ -63,7 +69,7 @@ Describe 'Get-RedditSubredditPost' -Tag Unit {
 
             Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 1 -Exactly -ParameterFilter {
                 $Headers.Authorization -eq 'bearer tok-abc' -and
-                $Headers['User-Agent'] -eq "PSReddit/$version (by u/LukeEvansTech on GitHub)"
+                $Headers['User-Agent'] -ceq "powershell:com.github.lukeevanstech.psreddit:v$version (by /u/test_contact-42)"
             }
         }
     }

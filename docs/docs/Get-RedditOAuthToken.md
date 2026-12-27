@@ -42,6 +42,6 @@ For more information, see about_CommonParameters (<http://go.microsoft.com/fwlin
 
 ## NOTES
 
-Requires environment variables REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET to be set.
+Set REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET and REDDIT_APP_USERNAME. The User-Agent identifies the Reddit app contact by username.
 
 ## RELATED LINKS
