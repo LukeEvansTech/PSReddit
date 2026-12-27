@@ -3,15 +3,9 @@ name: "PSReddit - Test"
 
 on:
   pull_request:
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   push:
     branches:
       - main
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
 
 permissions:
   contents: read
@@ -21,11 +15,6 @@ jobs:
     name: Run Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
-    env:
-      # Repo-level CI test credentials, intentionally exposed to PR runs; an
-      # environment gate would block automated (Renovate) PR test runs.
-      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }} # zizmor: ignore[secrets-outside-env]
-      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }} # zizmor: ignore[secrets-outside-env]
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +32,7 @@ jobs:
         run: ./actions_bootstrap.ps1
       - name: Test and Build
         shell: pwsh
-        run: Invoke-Build -File ./src/PSReddit.build.ps1
+        run: Invoke-Build -Task BuildNoIntegration -File ./src/PSReddit.build.ps1
       - name: Upload pester results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

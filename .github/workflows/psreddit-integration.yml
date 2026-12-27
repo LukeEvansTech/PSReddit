@@ -1,0 +1,59 @@
+---
+name: "PSReddit - Integration"
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "actions_bootstrap.ps1"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "actions_bootstrap.ps1"
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_call:
+    secrets:
+      REDDIT_CLIENT_ID:
+        required: true
+      REDDIT_CLIENT_SECRET:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Live Reddit tests (${{ matrix.os }})
+    # Forks never receive repository credentials. Test their changes on push to main.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bootstrap
+        shell: pwsh
+        run: ./actions_bootstrap.ps1
+      - name: Test against the Reddit API
+        shell: pwsh
+        env:
+          # Only this step needs the repository's test application credentials.
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }} # zizmor: ignore[secrets-outside-env]
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }} # zizmor: ignore[secrets-outside-env]
+        run: |
+          if (-not ($env:REDDIT_CLIENT_ID -and $env:REDDIT_CLIENT_SECRET)) {
+            throw 'Reddit credentials are required for live tests.'
+          }
+          Import-Module Pester -RequiredVersion 5.7.1
+          $results = Invoke-Pester -Path ./src/Tests/Integration -PassThru -Output Detailed
+          if ($results.Result -ne 'Passed' -or $results.PassedCount -eq 0 -or $results.SkippedCount -gt 0) {
+            throw 'The live Reddit tests must run and pass.'
+          }
