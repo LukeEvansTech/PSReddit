@@ -47,7 +47,7 @@ foreach ($module in $modulesToInstall) {
         else {
             Install-Module @installSplat
         }
-        Import-Module -Name $module.ModuleName -ErrorAction Stop
+        Import-Module -Name $module.ModuleName -RequiredVersion $module.ModuleVersion -ErrorAction Stop
         '  - Successfully installed {0}' -f $module.ModuleName
     }
     catch {
