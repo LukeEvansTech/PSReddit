@@ -1,24 +1,10 @@
 ---
 name: "PSReddit - Integration"
 
+# Started by hand only: Reddit answers GitHub's hosted runners with an HTML 403 page on every
+# listing call, so a scheduled or gating run fails whatever the code does.
 on:
-  pull_request:
-    paths:
-      - "src/**"
-      - "actions_bootstrap.ps1"
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "actions_bootstrap.ps1"
-  schedule:
-    - cron: "23 6 * * *"
-  workflow_call:
-    secrets:
-      REDDIT_CLIENT_ID:
-        required: true
-      REDDIT_CLIENT_SECRET:
-        required: true
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,8 +12,6 @@ permissions:
 jobs:
   integration:
     name: Live Reddit tests (${{ matrix.os }})
-    # Forks never receive repository credentials. Test their changes on push to main.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:

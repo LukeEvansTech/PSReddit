@@ -8,14 +8,11 @@ permissions:
   contents: read
 
 jobs:
-  integration:
-    uses: ./.github/workflows/psreddit-integration.yml
-    secrets:
-      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
-      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+  test:
+    uses: ./.github/workflows/psreddit-test.yml
 
   publish:
-    needs: integration
+    needs: test
     runs-on: windows-latest
     timeout-minutes: 60
     # Use a GitHub environment to gate access to PSGALLERY_API_KEY behind
