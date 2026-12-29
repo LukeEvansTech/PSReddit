@@ -23,7 +23,7 @@ Full documentation is available at: [https://lukeevanstech.github.io/PSReddit/](
 - Retrieve posts from specific users with `Get-RedditUserPost`
 - Support for various sort types (Top, New, Hot, etc.) and timeframes (for Top/Controversial)
 - Pester tests for integration testing
-- Comprehensive MkDocs documentation
+- Documentation site built with [Zensical](https://zensical.org)
 
 ## Getting Started
 
@@ -60,7 +60,7 @@ $posts.title
 
 ## Docs
 
-See the [documentation](./docs/index.md) for full usage, installation, and development information.
+See the [guide](./docs/docs/index.md) for installation and usage, and the [development guide](./docs/docs/development.md) for working on the module. The same pages are on the [documentation site](https://lukeevanstech.github.io/PSReddit/).
 
 ## Running the tests
 
