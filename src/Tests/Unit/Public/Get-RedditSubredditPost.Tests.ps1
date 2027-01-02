@@ -16,8 +16,13 @@ BeforeAll {
 
 Describe 'Get-RedditSubredditPost' -Tag Unit {
     BeforeEach {
+        $savedContact = $env:REDDIT_APP_USERNAME
+        $env:REDDIT_APP_USERNAME = 'test_contact-42'
         Mock Get-RedditOAuthToken -ModuleName PSReddit { 'tok-abc' }
         Mock Invoke-RestMethod -ModuleName PSReddit { ConvertTo-RedditListing -Title 'one', 'two' }
+    }
+    AfterEach {
+        $env:REDDIT_APP_USERNAME = $savedContact
     }
 
     Context 'Request URI' {
@@ -63,7 +68,7 @@ Describe 'Get-RedditSubredditPost' -Tag Unit {
 
             Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 1 -Exactly -ParameterFilter {
                 $Headers.Authorization -eq 'bearer tok-abc' -and
-                $Headers['User-Agent'] -eq "PSReddit/$version (by u/LukeEvansTech on GitHub)"
+                $Headers['User-Agent'] -ceq "powershell:com.github.lukeevanstech.psreddit:v$version (by /u/test_contact-42)"
             }
         }
     }

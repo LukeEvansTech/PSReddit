@@ -2,11 +2,11 @@
 .SYNOPSIS
     Retrieves an OAuth2 bearer token from Reddit.
 .DESCRIPTION
-    Authenticates with Reddit using client credentials from environment variables (REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET).
+    Authenticates with REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET and identifies the app contact using REDDIT_APP_USERNAME.
 .EXAMPLE
     $token = Get-RedditOAuthToken
 .NOTES
-    Requires environment variables REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET to be set.
+    Set REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET and REDDIT_APP_USERNAME. The User-Agent identifies the Reddit app contact by username.
 #>
 function Get-RedditOAuthToken {
     [CmdletBinding()]
@@ -18,10 +18,13 @@ function Get-RedditOAuthToken {
         return
     }
     $auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${clientId}:${clientSecret}"))
-    $headers = @{ Authorization = "Basic $auth" }
     $body = @{ grant_type = 'client_credentials' }
     try {
-        $response = Invoke-RestMethod -Uri 'https://www.reddit.com/api/v1/access_token' -Method Post -Headers $headers -Body $body -ContentType 'application/x-www-form-urlencoded' -ErrorAction Stop
+        $headers = @{
+            Authorization = "Basic $auth"
+            'User-Agent'  = Get-RedditUserAgent
+        }
+        $response = Invoke-RestMethod -Uri 'https://www.reddit.com/api/v1/access_token' -Method Post -Headers $headers -SkipHeaderValidation -Body $body -ContentType 'application/x-www-form-urlencoded' -ErrorAction Stop
         if ($response.access_token) {
             return $response.access_token
         } else {

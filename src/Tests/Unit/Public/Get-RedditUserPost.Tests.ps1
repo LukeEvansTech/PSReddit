@@ -16,8 +16,13 @@ BeforeAll {
 
 Describe 'Get-RedditUserPost' -Tag Unit {
     BeforeEach {
+        $savedContact = $env:REDDIT_APP_USERNAME
+        $env:REDDIT_APP_USERNAME = 'test_contact-42'
         Mock Get-RedditOAuthToken -ModuleName PSReddit { 'tok-abc' }
         Mock Invoke-RestMethod -ModuleName PSReddit { ConvertTo-RedditListing -Title 'one', 'two' }
+    }
+    AfterEach {
+        $env:REDDIT_APP_USERNAME = $savedContact
     }
 
     Context 'Request URI' {

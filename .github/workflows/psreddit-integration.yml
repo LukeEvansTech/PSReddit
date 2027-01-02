@@ -29,12 +29,16 @@ jobs:
       - name: Test against the Reddit API
         shell: pwsh
         env:
+          REDDIT_APP_USERNAME: ${{ vars.REDDIT_APP_USERNAME }}
           # Only this step needs the repository's test application credentials.
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }} # zizmor: ignore[secrets-outside-env]
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }} # zizmor: ignore[secrets-outside-env]
         run: |
           if (-not ($env:REDDIT_CLIENT_ID -and $env:REDDIT_CLIENT_SECRET)) {
             throw 'Reddit credentials are required for live tests.'
+          }
+          if (-not $env:REDDIT_APP_USERNAME -or $env:REDDIT_APP_USERNAME -cnotmatch '\A[A-Za-z0-9_-]+\z') {
+            throw 'Set the REDDIT_APP_USERNAME repository variable to the Reddit app contact username.'
           }
           Import-Module Pester -RequiredVersion 5.7.1
           $results = Invoke-Pester -Path ./src/Tests/Integration -PassThru -Output Detailed

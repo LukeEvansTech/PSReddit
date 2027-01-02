@@ -1,6 +1,6 @@
 # Pester tests for PSReddit against the live Reddit API.
-# They need REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET; without them the whole block is
-# reported as Skipped (decided at discovery, so a missing credential can never show as a pass).
+# Without REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET, discovery skips this suite.
+# With credentials, requests also need REDDIT_APP_USERNAME for the public app contact.
 BeforeDiscovery {
     $skipTests = -not ($env:REDDIT_CLIENT_ID -and $env:REDDIT_CLIENT_SECRET)
     if ($skipTests) {

@@ -20,7 +20,7 @@ To provide a simple and PowerShell-idiomatic way to automate Reddit interactions
 
 ### Prerequisites
 
-PowerShell 7 or later. A Reddit account and API credentials (client ID, client secret).
+Use PowerShell 7 or later and an approved Reddit app. Set `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` and `REDDIT_APP_USERNAME` as described in the [development guide](development.md).
 
 ### Installation
 

@@ -20,6 +20,14 @@ BeforeAll {
 }
 
 Describe 'Invoke-RedditListing' -Tag Unit {
+    BeforeEach {
+        $savedContact = $env:REDDIT_APP_USERNAME
+        $env:REDDIT_APP_USERNAME = 'test_contact-42'
+    }
+    AfterEach {
+        $env:REDDIT_APP_USERNAME = $savedContact
+    }
+
     It 'escapes query values, so they cannot add parameters, and keeps their order' {
         Mock Invoke-RestMethod -ModuleName PSReddit { @{ data = @{ children = @(@{ data = @{ id = 'p1' } }) } } }
 
@@ -28,8 +36,29 @@ Describe 'Invoke-RedditListing' -Tag Unit {
         Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 1 -Exactly -ParameterFilter {
             $Uri.AbsoluteUri -ceq 'https://oauth.reddit.com/r/powershell/search?q=a%26b%3Dc%20d%23%C3%A9&limit=5' -and
             $Headers.Authorization -ceq 'bearer token-1' -and
-            $Headers['User-Agent'] -match '^PSReddit/\d+\.\d+\.\d+ '
+            $SkipHeaderValidation -and
+            $Headers['User-Agent'] -cmatch '^powershell:com\.github\.lukeevanstech\.psreddit:v\d+\.\d+\.\d+ \(by /u/test_contact-42\)$'
         }
+    }
+
+    It 'reports a missing contact without sending a listing request' {
+        Mock Invoke-RestMethod -ModuleName PSReddit { throw 'should not be called' }
+        $env:REDDIT_APP_USERNAME = ''
+        $problem = Get-Listing 2>&1
+
+        "$problem" | Should -Match 'Failed to retrieve posts.*REDDIT_APP_USERNAME'
+        Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 0 -Exactly
+    }
+
+    It 'rejects a token with a line break before sending any headers' {
+        Mock Invoke-RestMethod -ModuleName PSReddit { throw 'should not be called' }
+
+        $problem = InModuleScope PSReddit {
+            Invoke-RedditListing -Path 'r/test/new' -Query ([ordered]@{ limit = 1 }) -Token "token`r`nextra" -Kind 'subreddit' -Name 'test' -ErrorAction Continue 2>&1
+        }
+
+        "$problem" | Should -Be 'Invalid bearer token.'
+        Should -Invoke Invoke-RestMethod -ModuleName PSReddit -Times 0 -Exactly
     }
 
     It 'returns one object for each post, in order' {

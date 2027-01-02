@@ -6,7 +6,7 @@ A cross-platform PowerShell 7+ module for authenticating with Reddit and retriev
 
 ## Description
 
-This module provides cmdlets to authenticate with the Reddit API using OAuth 2.0 client credentials flow and fetch posts based on subreddit, sort order, and timeframe. It requires PowerShell 7+ and relies on environment variables for storing Reddit API client ID and secret.
+This module provides cmdlets to authenticate with the Reddit API using OAuth 2.0 client credentials flow and fetch posts based on subreddit, sort order, and timeframe. It requires PowerShell 7+ and reads the client ID, secret and public Reddit contact username from environment variables.
 
 ## Why
 
@@ -30,9 +30,10 @@ Full documentation is available at: [https://lukeevanstech.github.io/PSReddit/](
 ### Prerequisites
 
 - PowerShell 7+
-- Reddit API Client ID and Secret stored in environment variables:
+- An [approved Reddit app](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) with these environment variables:
   - `REDDIT_CLIENT_ID`
   - `REDDIT_CLIENT_SECRET`
+  - `REDDIT_APP_USERNAME` — the public Reddit username of the app contact, without `/u/`. OAuth and listing requests include it in the [User-Agent](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki).
 
 ### Installation
 
@@ -47,6 +48,7 @@ Import-Module ./src/PSReddit/PSReddit.psd1 -Force
 # Set environment variables (replace with your actual credentials)
 $env:REDDIT_CLIENT_ID = 'your-client-id'
 $env:REDDIT_CLIENT_SECRET = 'your-client-secret'
+$env:REDDIT_APP_USERNAME = 'your-reddit-username'
 
 # Get an OAuth token
 $token = Get-RedditOAuthToken
